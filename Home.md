@@ -4,6 +4,32 @@ Introduction
 Elastic-Job是ddframe中dd-job的作业模块中分离出来的分布式弹性作业框架。去掉了和dd-job中的监控和ddframe接入规范部分。
 ddframe其他模块也有可独立开源的部分，之前当当曾开源过dd-soa的基石模块DubboX。
 
+# 任务规划分级
+
+## 开发中任务
+
+* ISSUE 26 [功能提升] 增加作业和ip对应的运行关系
+* ISSUE 28 [功能提升] DataFlow类型作业增加processData批量处理数据的方法
+
+## 开源爱好者可认领的任务
+
+* ISSUE 18 [功能提升] 增加上次作业运行消耗时间记录功能
+* ISSUE 27 [BUG] 运维平台缺少disable服务器的开关
+* ISSUE 29 英文版的job-console
+
+## 待明确范围的任务
+
+* ISSUE 2 [未确定的问题] 不能创建前置任务
+* ISSUE 4 [未确定的问题] 任务不能保证全局成功
+* ISSUE 24 [功能提升] 增加与DataFlow平行的MQFlow类型的作业
+* ISSUE 25 [功能提升] 多维度SLA监控报告
+
+## 未确定的任务
+
+* 稳定性提升
+* 事件触发
+
+
 # 采用的公司和使用场景
 
 # 希望加入的功能
