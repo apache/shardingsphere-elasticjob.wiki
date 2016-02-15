@@ -29,6 +29,7 @@ ddframe其他模块也有可独立开源的部分，之前当当曾开源过dd-s
 * 稳定性提升
 * 事件触发
 * 细粒度的缓存监听，使用NodeCache和childrenCache代替TreeCache
+* 使用主动心跳监测机制代替zk session过期监测作业健康状态
 
 
 # 采用的公司和使用场景
