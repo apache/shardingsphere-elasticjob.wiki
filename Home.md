@@ -43,5 +43,8 @@ ddframe其他模块也有可独立开源的部分，之前当当曾开源过dd-s
 # 常见问题解答
 * Cron设置为每隔1分钟执行，但实际每次执行的时间需要1.5分钟，EJ会不会放弃下次任务? (lengfo,2016-02-29)
   --支持misfire，如果启用则任务错过重新执行。
-* getOffsetService().getOffsets() 和 上下文shardingContext.getOffsets()有什么区别，是否会影响到失败转移? (Sean,2016-02-29)
-  --
+* getOffsetService().getOffsets() 和 上下文context.getOffsets()有什么区别，是否会影响到失败转移? (Sean,2016-02-29)
+  --getOffsetService().getOffsets()：从zk取offset；context.getOffsets()从内存取offset。
+zk和内存是使用curator的treecache同步的，但是有短时间的不一致。
+如果每次处理作业都实时从ZK取offset会导致性能问题，zk可能撑不住，所以建议offset存在客户端内存中；但当前机器挂掉了会丢失offset进度。
+
