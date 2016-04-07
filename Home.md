@@ -15,18 +15,14 @@ ddframe其他模块也有可独立开源的部分，之前当当曾开源过dd-s
 * ISSUE 18 [功能提升] 增加上次作业运行消耗时间记录功能
 * ISSUE 27 [BUG] 运维平台缺少disable服务器的开关
 * ISSUE 29 英文版的job-console
-* 作业删除功能，包含作业进程停止，zk信息删除和console操作支持
 
 ## 待明确范围的任务
 
-* ISSUE 2 [未确定的问题] 不能创建前置任务
-* ISSUE 4 [未确定的问题] 任务不能保证全局成功
 * ISSUE 24 [功能提升] 增加与DataFlow平行的MQFlow类型的作业
 * ISSUE 25 [功能提升] 多维度SLA监控报告
 
 ## 未确定的任务
 
-* 稳定性提升
 * 事件触发
 * 细粒度的缓存监听，使用NodeCache和childrenCache代替TreeCache
 * 使用主动心跳监测机制代替zk session过期监测作业健康状态
