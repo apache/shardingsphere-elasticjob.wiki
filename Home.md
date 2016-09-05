@@ -1,51 +1,15 @@
-Welcome to the elastic-job wiki!
+# 投票
 
-Introduction
-Elastic-Job是ddframe中dd-job的作业模块中分离出来的分布式弹性作业框架。去掉了和dd-job中的监控和ddframe接入规范部分。
-ddframe其他模块也有可独立开源的部分，之前当当曾开源过dd-soa的基石模块DubboX。
+elastic-job 2.0.0即将功能冻结。进入最后的功能和性能测试阶段。目前我们的roadmap：https://github.com/dangdangdotcom/elastic-job/blob/master/ROADMAP.md，可以看到，在cloud job目前并无pause/ disable等功能，而且daemon类型作业也并无failover和misfire功能。我们原定于9月中旬开始做sharding-jdbc，在elastic-job冻结之前，想和大家讨论下，作业的pause，failover等功能，是否必要，是否应该出现在2.0的初版中，欢迎大家反馈。如果确实有必要，我们会权衡时间，把任务优先级排列一下。
 
-# 任务规划分级
+请直接修改此页面的投票数字，投票截止至2016年9月12日。
 
-## 开发中任务
+希望加入的功能：
 
-* ISSUE 26 [功能提升] 增加作业和ip对应的运行关系
-
-## 开源爱好者可认领的任务
-
-* ISSUE 18 [功能提升] 增加上次作业运行消耗时间记录功能
-* ISSUE 27 [BUG] 运维平台缺少disable服务器的开关
-* ISSUE 29 英文版的job-console
-
-## 待明确范围的任务
-
-* ISSUE 24 [功能提升] 增加与DataFlow平行的MQFlow类型的作业
-* ISSUE 25 [功能提升] 多维度SLA监控报告
-
-## 未确定的任务
-
-* 事件触发
-* 细粒度的缓存监听，使用NodeCache和childrenCache代替TreeCache
-* 使用主动心跳监测机制代替zk session过期监测作业健康状态
-
-
-# 采用的公司和使用场景
-
-# 希望加入的功能
-* 暂无，欢迎更新
-
-# 目前发现的较为常见的问题
-* 使用Curator不同版本可能会导致问题。如：leaderlatch无法选举的问题，经过排查是curator-recipe版本问题，我用了2.9.1，和2.8.0不兼容，改成2.8就ok了。
-
-# 常见问题解答
-* Cron设置为每隔1分钟执行，但实际每次执行的时间需要1.5分钟，EJ会不会放弃下次任务? (lengfo,2016-02-29)
-  --支持misfire，如果启用则任务错过重新执行。
-
-* getOffsetService().getOffsets() 和 上下文context.getOffsets()有什么区别，是否会影响到失败转移? (Sean,2016-02-29)
-  --getOffsetService().getOffsets()：从zk取offset；context.getOffsets()从内存取offset。
-zk和内存是使用curator的treecache同步的，但是有短时间的不一致。
-如果每次处理作业都实时从ZK取offset会导致性能问题，zk可能撑不住，所以建议offset存在客户端内存中；但当前机器挂掉了会丢失offset进度。
-
-* 可否在业务代码中定义故障转移的情况? 比如数据库连接在1台节点上失败，是否可以将任务转移到正常节点上？ (Sean,2016-03-01)
-  --关闭failover后，执行失败的分片会在下次触发作业时重分片到正常节点执行
+1. 作业操作API（暂停/恢复、禁用/启用） 票数：0
+2. Deamon作业Failover              票数：0
+3. Deamon作业Misfire               票数：0
+4. 就这样发版，其他功能以后再更新       票数：0
+5. 其他功能，请填写
 
 
