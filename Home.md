@@ -9,10 +9,10 @@ https://github.com/dangdangdotcom/elastic-job/blob/master/ROADMAP.md
 
 希望加入的功能：
 
-1. 作业操作API（暂停/恢复、禁用/启用） 票数：0
-2. Deamon作业Failover              票数：0
+1. 作业操作API（暂停/恢复、禁用/启用） 票数：1
+2. Deamon作业Failover              票数：1
 3. Deamon作业Misfire               票数：0
-4. 就这样发版，其他功能以后再更新       票数：0
+4. 就这样发版，其他功能以后再更新       票数：1
 5. 其他功能，请填写
 
 
