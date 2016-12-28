@@ -1,0 +1,3 @@
+# 为什么我clone之后编不过去example？
+
+因为maven的center还没有最新的snapshot，需要revert到最后的稳定tag。然后build example。
